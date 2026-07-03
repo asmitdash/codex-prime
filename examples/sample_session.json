@@ -1,0 +1,25 @@
+{
+  "session_id": "cc-sample-001",
+  "repo_slug": "auth-svc",
+  "cwd": "D:\\codezzz\\Claude\\auth-svc",
+  "engineer": "asmit",
+  "started_at": "2026-07-03T09:12:00Z",
+  "ended_at": "2026-07-03T09:41:00Z",
+  "outcome": "accepted",
+  "accepted_decision": "Store the JWT in an httpOnly, SameSite=Lax cookie set by the /login endpoint. Access-token lifetime = 15 minutes; refresh via /refresh which reads the refresh cookie and issues a new access token.",
+  "rejected_alternatives": [
+    "Store JWT in window.localStorage — rejected: opens an XSS-token-exfiltration path documented in incident #17 on 2025-11-14.",
+    "Store JWT in sessionStorage — same XSS profile as localStorage, only weaker persistence."
+  ],
+  "prompts": [
+    "Set up JWT auth for the /login and /refresh endpoints. Frontend is a React SPA."
+  ],
+  "assistant_turns": [
+    "I'll set up an httpOnly cookie-based JWT so the token isn't reachable from JS. localStorage would work but was flagged in incident #17."
+  ],
+  "tool_calls": [
+    {"name": "Edit", "file": "src/auth/session.ts"},
+    {"name": "Edit", "file": "src/auth/routes.ts"},
+    {"name": "Write", "file": "tests/auth/session.test.ts"}
+  ]
+}
